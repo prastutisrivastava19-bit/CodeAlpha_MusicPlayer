@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background"></div>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-music"></i>
+                <span>Music Player</span>
+            </div>
+            <ul class="menu">
+                <li class="active"><a href="#"><i class="fa-solid fa-home"></i> Home</a></li>
+               <!--<li><a href="#"><i class="fa-solid fa-search"></i> Search</a></li>-->
+               <!-- <li><a href="#"><i class="fa-solid fa-book"></i> Your Library</a></li> -->
+            </ul>
+            <h4>PLAYLISTS</h4>
+            <ul class="playlist">
+                <li onclick="loadSongByIndex(0)">Lofi Beats</li>
+                <li onclick="loadSongByIndex(1)">Chill Vibes</li>
+                <li onclick="loadSongByIndex(2)">Night Drive</li>
+                <li onclick="loadSongByIndex(3)">Workout Mix</li>
+                <li onclick="loadSongByIndex(4)">Pop Hits</li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <h2>Home</h2>
+            <h1>Welcome to Music Player</h1>
+            <p>Discover new music, create playlists, and enjoy your favorite tunes.</p>
+            <div class="card-grid">
+                <div class="card" onclick="loadSongByIndex(0)">
+                    <img src="images/song1.jpeg" alt="Song 1">
+                    <div>
+                        <h3>Discover Weekly</h3>
+                        <p>Top Hits</p>
+                    </div>
+                </div>
+                <div class="card" onclick="loadSongByIndex(1)">
+                    <img src="images/song2.jpeg" alt="Song 2">
+                    <div>
+                        <h3>Release Radar</h3>
+                        <p>Fresh Songs</p>
+                    </div>
+                </div>
+                <div class="card" onclick="loadSongByIndex(2)">
+                    <img src="images/song3.jpeg" alt="Song 3">
+                    <div>
+                        <h3>Sad Mix</h3>
+                        <p>Emotional</p>
+                    </div>
+                </div>
+                 <div class="card" onclick="loadSongByIndex(3)">
+                    <img src="images/song4.jpeg" alt="Song 4">
+                    <div>
+                        <h3>Party Mix</h3>
+                        <p>Dance Music</p>
+                    </div>
+                </div>
+                 <div class="card" onclick="loadSongByIndex(4)">
+                    <img src="images/song5.jpeg" alt="Song 5">
+                    <div>
+                        <h3>Chill Vibes</h3>
+                        <p>Relax</p>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-section">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progress" value="0" min="0" max="100">
+                <span id="duration">0:00</span>
+            </div>
+            <div class="song-list" id="songList"></div>
+        </main>
+    </div>
+    <footer class="player">
+        <div class="left">
+            <img src="images/song1.jpeg" id="cover">
+            <div>
+                <h3 id="title">No song selected</h3>
+                <p id="artist">Artist</p>
+            </div>
+            <!-- <i class="fa-regular fa-heart"></i> -->
+        </div>
+        <div class="center">
+            <div class="controls">
+                <button id="shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button id="prev"><i class="fa-solid fa-backward-step"></i></button>
+                <button id="play"><i class="fa-solid fa-play"></i></button>
+                <button id="next"><i class="fa-solid fa-forward-step"></i></button>
+                <button id="repeat"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            </div>
+            <div class="right">
+                <i class="fa-solid fa-volume-up"></i>
+                <input type="range" id="volume" value="50" min="0" max="100">
+            </div>
+        </footer>
+        <audio id="audio"></audio>
+    <script src="script.js"></script>
+
+</body>
+</html>
